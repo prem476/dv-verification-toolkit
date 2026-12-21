@@ -23,7 +23,7 @@ That is 668 data/response checks across the two simulations. The extra vector pe
 
 The portable CI does not compile or simulate the UVM package, AXI SVA module, coverage subscriber or standalone constrained-random and SVA examples. Those require a compatible simulator and UVM library (e.g. VCS or Xcelium). Their execution commands remain starter recipes.
 
-No measured functional coverage percentage, full AXI4-Lite compliance, formal proof or synthesis result is claimed. Concurrent read/write and mid-transaction reset scenarios remain outside the tested scope.
+No measured functional coverage percentage, full AXI4-Lite compliance, formal proof or synthesis result is claimed. Concurrent read/write and mid-transaction reset corner tests have been implemented in `tb/smoke/tb_corners.sv`; their CI results are pending verification. The UVM environment remains serialized and initial-reset-only.
 
 ## Reproduce
 
@@ -31,6 +31,7 @@ No measured functional coverage percentage, full AXI4-Lite compliance, formal pr
 make test
 make smoke SEED=476
 make smoke SEED=12345
+make corners
 make uvm-vcs TEST=axil_base_test SEED=476
 make uvm-vcs TEST=axil_random_test SEED=12345
 ```

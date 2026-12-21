@@ -15,9 +15,10 @@ Status labels: **provided** = implementation included, not an executed HDL pass.
 | T09 | Idle reset after traffic | Provided | Planned | All registers zero |
 | T10 | Input/output stability | Not full SVA | SVA provided | VALID + payload retention while stalled |
 | T11 | Missing/duplicate responses | Watchdog | Monitor + count | No pending requests, expected count |
-| T12 | Overlapping read and write | Planned | Planned | Commit/read collision contract |
-| T13 | Mid-transaction reset | Planned | Planned | Flush pending requests |
+| T12 | Overlapping read and write | Directed corners | Planned | Old-data collision; independent B/R stalls; R snapshot stability |
+| T13 | Mid-transaction reset | Directed corners | Planned | Orphan AW/W discarded; stalled B/R flushed; no ghost responses; recovery |
 | T14 | Formal protocol compliance | Planned | Planned | Full protocol checker + assumptions |
+| T15 | Overlapping invalid read/write | Directed corners | Planned | Independent stable SLVERR responses and no alias mutation |
 
 Functional coverage samples operation, address validity, write mask, response, actual AW/W order and response stall. Crosses: operation × address validity; write mask × order. Coverage targets are proposed (all defined bins for directed suite plus reasonable random distribution); no measured percentage is claimed.
 

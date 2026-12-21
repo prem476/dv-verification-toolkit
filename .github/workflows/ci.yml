@@ -31,3 +31,6 @@ jobs:
 
       - name: Run AXI smoke test - Seed 12345
         run: make smoke SEED=12345
+
+      - name: Run AXI concurrency and reset corner tests
+        run: make corners
