@@ -1,20 +1,29 @@
 # Validation record
 
-## Executed during initial creation
+## GitHub Actions: verified 21 December 2026
 
-- Python 3 unit suite: **8 tests passed**, including all 16 byte masks, invalid address isolation, reset, reproducibility, directed stimulus coverage, and log verdict checks.
-- `python3 -m compileall -q tools tests`: passed.
-- `make vectors SEED=476 COUNT=128`: generated 335 records (334 data/response checks and one reset record).
-- `make vectors SEED=12345 COUNT=128`: generated 335 records; all serialized rows matched the in-memory vector tuples.
-- Make recipes for smoke and both UVM simulators were dry-run inspected.
+The first [Portable regression run](https://github.com/prem476/dv-verification-toolkit/actions/runs/50736124342) passed on commit `8c870c0944ee91acf46b0de4be8e62701df132b2`.
 
-## Not executed / not verified
+| Check | Result |
+|---|---|
+| Python unit suite | 8/8 passed |
+| Icarus Verilog installation | Version 12.0 (package 12.0-3) |
+| RTL + smoke test compilation and simulation, seed 476 | PASS: 334 checks, 335 vectors |
+| RTL + smoke test compilation and simulation, seed 12345 | PASS: 334 checks, 335 vectors |
 
-`make smoke` stopped before HDL compilation because Icarus Verilog was not installed. No VCS, Xcelium, Verilator or other suitable HDL simulator was available. Therefore **no claim is made that the RTL, smoke testbench, SVA, constraints or UVM package compiles or passes simulation**. The simulation commands are starter recipes.
+That is 668 data/response checks across the two simulations. The extra vector per seed is an idle reset. Results are taken from the completed job logs, not merely the presence of code.
 
-The included GitHub Actions workflow is configured to install Icarus Verilog and run Python + smoke tests under two seeds. It has not yet run on GitHub. It does not run UVM. A green GitHub job would validate the portable path only.
+## Initial local checks
 
-UVM tests require an appropriate licensed simulator and compatible UVM library. Assertions and coverage must be exercised there. Coverage closure, concurrent read/write, in-flight reset, formal proof, synthesis results and full AXI4-Lite compliance are outside the verified scope of this release.
+- All 8 Python tests passed; Python byte-compilation passed.
+- Both seeds generated 335 records; alternate seed serialization was checked against the in-memory vector tuples.
+- HDL tools were not installed in the initial creation environment; the GitHub run above subsequently validated the portable HDL path.
+
+## Not yet verified
+
+The portable CI does not compile or simulate the UVM package, AXI SVA module, coverage subscriber or standalone constrained-random and SVA examples. Those require a compatible simulator and UVM library (e.g. VCS or Xcelium). Their execution commands remain starter recipes.
+
+No measured functional coverage percentage, full AXI4-Lite compliance, formal proof or synthesis result is claimed. Concurrent read/write and mid-transaction reset scenarios remain outside the tested scope.
 
 ## Reproduce
 
@@ -26,4 +35,4 @@ make uvm-vcs TEST=axil_base_test SEED=476
 make uvm-vcs TEST=axil_random_test SEED=12345
 ```
 
-Inspect all logs and report the tool version and seed for any failure. Don't report a test as passing just because its source exists.
+Inspect logs, simulator versions and seeds. Report new results with their evidence.
