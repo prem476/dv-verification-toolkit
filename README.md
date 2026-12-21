@@ -4,7 +4,7 @@
 
 An original, MIT-licensed learning and experimentation project for digital design verification. It demonstrates a reproducible AXI4-Lite register-bank verification flow with a small teaching DUT, a portable self-checking testbench, a UVM environment, assertions, coverage, and constrained-random examples.
 
-**Status:** Portable regression passed on GitHub Actions with Icarus Verilog 12.0: 8 Python tests and 334 AXI data/response checks per seed (476 and 12345). UVM, SVA and constraint examples still require a suitable simulator. See [validation](docs/VALIDATION.md) and [first successful CI run](https://github.com/prem476/dv-verification-toolkit/actions/runs/50736124342).
+**Status:** Portable regression passed on GitHub Actions with Icarus Verilog 12.0: 8 Python tests, 334 AXI data/response checks per seed (476 and 12345), and 6 directed concurrency/reset scenarios with 112 additional checks. UVM, SVA and constraint examples still require a suitable simulator. See [validation](docs/VALIDATION.md) and [expanded regression run](https://github.com/prem476/dv-verification-toolkit/actions/runs/50737378054).
 
 ## What is included
 

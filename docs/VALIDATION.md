@@ -13,6 +13,18 @@ The first [Portable regression run](https://github.com/prem476/dv-verification-t
 
 That is 668 data/response checks across the two simulations. The extra vector per seed is an idle reset. Results are taken from the completed job logs, not merely the presence of code.
 
+## Expanded regression: concurrency and reset
+
+[CI run #3](https://github.com/prem476/dv-verification-toolkit/actions/runs/50737378054) passed on commit `2a883dde35ba8d634e2f788ad651fd7e9a45d3d0`.
+
+- Python unit tests: 8/8 passed.
+- AXI vector replay, seed 476: 334 checks passed.
+- AXI vector replay, seed 12345: 334 checks passed.
+- Directed concurrency and reset suite: 6 scenarios and 112 checks passed.
+- Total HDL checks per expanded regression: 780 (668 vector checks + 112 directed checks).
+
+The six cases are same-address collision, write during pending read, reset after orphan AW, reset after orphan W, reset with both response channels held, and overlapping invalid accesses. See [corner cases](CORNER_CASES.md).
+
 ## Initial local checks
 
 - All 8 Python tests passed; Python byte-compilation passed.
@@ -23,7 +35,7 @@ That is 668 data/response checks across the two simulations. The extra vector pe
 
 The portable CI does not compile or simulate the UVM package, AXI SVA module, coverage subscriber or standalone constrained-random and SVA examples. Those require a compatible simulator and UVM library (e.g. VCS or Xcelium). Their execution commands remain starter recipes.
 
-No measured functional coverage percentage, full AXI4-Lite compliance, formal proof or synthesis result is claimed. Concurrent read/write and mid-transaction reset corner tests have been implemented in `tb/smoke/tb_corners.sv`; their CI results are pending verification. The UVM environment remains serialized and initial-reset-only.
+No measured functional coverage percentage, full AXI4-Lite compliance, formal proof or synthesis result is claimed. Selected concurrent read/write and mid-transaction reset corner tests passed in the portable suite. Broader interleavings and reset corner cases remain to be explored. The UVM environment remains serialized and initial-reset-only.
 
 ## Reproduce
 
