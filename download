@@ -1,0 +1,13 @@
+build/
+__pycache__/
+*.pyc
+*.vcd
+*.fsdb
+*.log
+csrc/
+simv.daidir/
+*.daidir/
+xcelium.d/
+xrun.history
+ucli.key
+vc_hdrs.h
