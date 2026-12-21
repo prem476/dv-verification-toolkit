@@ -1,0 +1,33 @@
+
+name: Portable regression
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Python unit tests
+        run: make test
+
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+
+      - name: Run AXI smoke test - Seed 476
+        run: make smoke SEED=476
+
+      - name: Run AXI smoke test - Seed 12345
+        run: make smoke SEED=12345
